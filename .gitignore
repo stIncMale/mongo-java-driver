@@ -1,0 +1,71 @@
+*~
+.#*
+.git
+*#
+
+# os x stuff
+*Thumbs.db*
+*.DS_Store
+
+# Build artifacts
+build
+target
+out
+mongo*.jar
+
+# Eclipse files
+.classpath
+.project
+.settings
+
+# Intellij IDEA files
+*.ipr
+*.iws
+*.iml
+*.idea
+workspace.xml
+atlassian-ide-plugin.xml
+
+# gradle
+.gradle
+
+# code review
+codereview.rc
+
+# evergreen
+expansion.yml
+
+# local settings
+**/gradle.properties
+local.properties
+
+# jenv
+.java-version
+
+#sdkman
+.sdkmanrc
+
+# mongocryptd
+**/mongocryptd*.pid
+
+# shell scripts
+*.sh
+!.evergreen/*.sh
+!scripts/*.sh
+
+# security-sensitive files
+*.gpg
+
+# per-developer Agent overrides
+.AGENTS.md
+.claude/settings.local.json
+.claude/docs
+CLAUDE.local.md
+
+# Eclipse annotation processing
+driver-benchmarks/.factorypath
+
+# bin build directories
+**/bin
+
+docs/superpowers/
