@@ -21,7 +21,7 @@ limitations under the License.
     <import class="ch.qos.logback.core.ConsoleAppender"/>
     <appender name="STDOUT" class="ConsoleAppender">
         <encoder class="PatternLayoutEncoder">
-            <pattern>%date{STRICT, Etc/UTC, en-US} [%thread] %level %logger{36} - %message%n</pattern>
+            <pattern>%date{yyyy-MM-dd'T'HH:mm:ss.SSS, Etc/UTC, en-US} [%thread] %level %logger{36} - %message%n</pattern>
         </encoder>
     </appender>
     <root level="info">
