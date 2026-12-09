@@ -31,7 +31,7 @@ import javax.net.ssl.SSLException;
 
 /**
  * Uses <a href="https://openssl-library.org/">OpenSSL</a>
- * via <a href="https://netty.io/wiki/forked-tomcat-native.html">Netty Tomcat Native</a>.
+ * through <a href="https://netty.io/">Netty</a>.
  */
 public final class AppOpenSslNetty {
     static final String CONNECTION_STRING = System.getenv("JAVA_6384_CONNECTION_STRING");
@@ -40,7 +40,7 @@ public final class AppOpenSslNetty {
     private AppOpenSslNetty() {}
 
     public static void main(String... args) {
-        LOGGER.info("\n\n=============================== Use OpenSSL via Netty ===============================\n\n");
+        LOGGER.info("\n\n=============================== Use OpenSSL through Netty ===============================\n\n");
         try (MongoClient client = MongoClients.create(MongoClientSettings.builder()
                 .applyConnectionString(new ConnectionString(CONNECTION_STRING))
                 .applyToSslSettings(builder -> builder

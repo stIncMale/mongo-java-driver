@@ -1,21 +1,46 @@
-# [X25519MLKEM768](https://www.rfc-editor.org/info/rfc10024/#section-7.1) hybrid key agreement mechanism
+# MongoDB JVM drivers
+
+This is a report of the results of experiment checking how to enable the TLS 1.3
+with the [X25519MLKEM768](https://www.rfc-editor.org/info/rfc10024/#section-7.1) hybrid key agreement mechanism:
 
 - [RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.rfc-editor.org/info/rfc10024/)
 - [Java Security Standard Algorithm Names. Named Groups](https://docs.oracle.com/en/java/javase/27/docs/specs/security/standard-names.html#named-groups)
 
-## [SunJSSE provider](https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-59EC25A8-4CE4-4D94-896B-8E6FB23C2838) with [JEP 527](https://openjdk.org/jeps/527)
+The experiments have been conducted with the drivers 5.17.0, but all the configuration API needed is available starting at 4.4.0.
+
+**Important**: communications with a KMS provider were not explicitly testes,
+but since they use either the Java SE in synchronous drivers,
+or the [TLS Channel](https://github.com/marianobarrios/tls-channel) vendored by the asynchronous drivers,
+the results of the experiments must be the same.
+
+The following TLS implementations were tested:
+
+- [SunJSSE provider](https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-59EC25A8-4CE4-4D94-896B-8E6FB23C2838) having [JEP 527](https://openjdk.org/jeps/527)
+  - directly via the [Java SE API](https://docs.oracle.com/en/java/javase/27/docs/api/index.html)
+  - indirectly via the [Java SE API](https://docs.oracle.com/en/java/javase/27/docs/api/index.html) through the vendored [TLS Channel](https://github.com/marianobarrios/tls-channel)
+  - indirectly via the [Java SE API](https://docs.oracle.com/en/java/javase/27/docs/api/index.html) through [Netty](https://netty.io/)
+- [Bouncy Castle Java](https://www.bouncycastle.org/documentation/documentation-java/) and [BCJSSE provider](https://downloads.bouncycastle.org/java/docs/bctls-jdk18on-javadoc/org/bouncycastle/jsse/provider/BouncyCastleJsseProvider.html)
+  - directly via the [Java SE API](https://docs.oracle.com/en/java/javase/27/docs/api/index.html)
+  - indirectly via the [Java SE API](https://docs.oracle.com/en/java/javase/27/docs/api/index.html) through the vendored [TLS Channel](https://github.com/marianobarrios/tls-channel)
+  - indirectly via the [Java SE API](https://docs.oracle.com/en/java/javase/27/docs/api/index.html) through [Netty](https://netty.io/)
+- [OpenSSL](https://openssl-library.org/)
+  - indirectly via [Netty Tomcat Native](https://netty.io/wiki/forked-tomcat-native.html) through [Netty](https://netty.io/)
+
+## [SunJSSE provider](https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-59EC25A8-4CE4-4D94-896B-8E6FB23C2838) having [JEP 527](https://openjdk.org/jeps/527)
 
 See https://bugs.openjdk.org/browse/JDK-8314323 for the list of JDKs that definitely have the JEP
-(note that a vendor other than Oracle may have the JEP backported to more versions):
+(a vendor other than Oracle may have the JEP backported to more versions):
 
 - [OpenJDK JDK](https://openjdk.org/projects/jdk/), [Oracle JDK](https://www.oracle.com/java/technologies/downloads/) 27
-  - tested on [Liberica JDK 27.0.1.1](https://bell-sw.com/pages/downloads/?version=java-27&vtabs=true)
 - [OpenJDK JDK](https://openjdk.org/projects/jdk/), [Oracle JDK](https://www.oracle.com/java/technologies/downloads/) 25.0.5
-  - tested on [Liberica JDK 25.0.5.1](https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true)
 - [OpenJDK JDK](https://openjdk.org/projects/jdk/), [Oracle JDK](https://www.oracle.com/java/technologies/downloads/) 21.0.14
-  - did not test, as there are no readily available distributions 
 - [OpenJDK JDK](https://openjdk.org/projects/jdk/), [Oracle JDK](https://www.oracle.com/java/technologies/downloads/) 17.0.22
-  - did not test, as there are no readily available distributions
+
+Tested on:
+
+- [Liberica JDK 27.0.1.1](https://bell-sw.com/pages/downloads/?version=java-27&vtabs=true)
+- [Liberica JDK 25.0.5.1](https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true)
+- **did not test** [OpenJDK JDK](https://openjdk.org/projects/jdk/) 21.0.14, 17.0.22, as there are no readily available distributions
 
 ### Applicability and configuration
 
@@ -47,12 +72,14 @@ Run the test applications:
     inClientHello && /^\}/                                                  { inClientHello=0 }'
 ```
 
-## [Bouncy Castle Java](https://www.bouncycastle.org/documentation/documentation-java/) via [BCJSSE provider](https://downloads.bouncycastle.org/java/docs/bctls-jdk18on-javadoc/org/bouncycastle/jsse/provider/BouncyCastleJsseProvider.html)
+## [Bouncy Castle Java](https://www.bouncycastle.org/documentation/documentation-java/) and [BCJSSE provider](https://downloads.bouncycastle.org/java/docs/bctls-jdk18on-javadoc/org/bouncycastle/jsse/provider/BouncyCastleJsseProvider.html)
 
 Support for X25519MLKEM768 was added in Bouncy Castle Java 1.87:
+
 - https://www.bouncycastle.org/resources/new-release-bouncy-castle-java-1-87
 
-Tested on
+Tested on:
+
 - [Liberica JDK 27.0.1.1](https://bell-sw.com/pages/downloads/?version=java-27&vtabs=true)
 - [Liberica JDK 8u514](https://bell-sw.com/pages/downloads/?version=java-8&vtabs=true)
 
@@ -100,8 +127,8 @@ Install [`tshark`](https://www.wireshark.org/docs/man-pages/tshark.html), for ex
 brew install wireshark
 ```
 
-Start capturing and printing the supported group names advertised by the client.
-Notes:
+Start capturing and printing the supported group names advertised by the client. Notes:
+
 - the network interface on your computer may not be `utun0`.
 - 27017 is the TCP port on the server.
 
@@ -118,29 +145,28 @@ Run the test applications:
     /selected protocol version/                                { print; next }'
 ```
 
-## [OpenSSL](https://openssl-library.org/) via [Netty Tomcat Native](https://netty.io/wiki/forked-tomcat-native.html)
+## [OpenSSL](https://openssl-library.org/)
 
 Support for X25519MLKEM768 was added in OpenSSL 3.5:
+
 - https://openssl-library.org/news/openssl-3.5-notes/#major-changes-between-openssl-34-and-openssl-350-8-apr-2025
 - https://openssl-corporation.org/post-quantum.html
 
-Tested on
+Tested using [`io.netty:netty-tcnative-boringssl-static:2.0.65.Final`](https://central.sonatype.com/artifact/io.netty/netty-tcnative-boringssl-static/2.0.65.Final) on:
+
 - [Liberica JDK 27.0.1.1](https://bell-sw.com/pages/downloads/?version=java-27&vtabs=true)
 - [Liberica JDK 8u514](https://bell-sw.com/pages/downloads/?version=java-8&vtabs=true)
 
-with 
-[`io.netty:netty-tcnative-boringssl-static:2.0.65.Final`](https://central.sonatype.com/artifact/io.netty/netty-tcnative-boringssl-static/2.0.65.Final).
 Note that [BoringSSL](https://boringssl.googlesource.com/boringssl) release cadence is unrelated to the OpenSSL release cadence,
 which means a BoringSSL release does have to correspond to an OpenSSL release.
-On top of that, Netty Tomcat Native does document which version of BoringSSL it includes.
-
+On top of that, [Netty Tomcat Native](https://netty.io/wiki/forked-tomcat-native.html) does document which version of BoringSSL it includes.
 
 ### Applicability and configuration
 
 May be used to communicate with a [MongoDB cluster](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-cluster),
 **but not with a [KMS provider](https://www.mongodb.com/docs/manual/core/queryable-encryption/fundamentals/kms-providers/)**.
 
-The driver must be instructed to use OpenSSL via Netty Tomcat Native:
+The driver must be instructed to use OpenSSL:
 
 ```java
 import io.netty.handler.ssl.SslContext;

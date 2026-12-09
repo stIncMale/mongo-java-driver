@@ -28,13 +28,13 @@ import static com.mongodb.example.AppSunJsse.LOGGER;
 /**
  * Uses
  * <a href="https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-59EC25A8-4CE4-4D94-896B-8E6FB23C2838">SunJSSE provider</a>
- * via <a href="https://github.com/marianobarrios/tls-channel">TLS Channel</a> vendored by the MongoDB driver.
+ * through <a href="https://github.com/marianobarrios/tls-channel">TLS Channel</a> vendored by the driver.
  */
 public final class AppSunJsseTlsChannel {
     private AppSunJsseTlsChannel() {}
 
     public static void main(String... args) {
-        LOGGER.info("\n\n=============================== Use SunJSSE via TLS Channel ===============================\n\n");
+        LOGGER.info("\n\n=============================== Use SunJSSE through TLS Channel ===============================\n\n");
         try (MongoClient client = MongoClients.create(MongoClientSettings.builder()
                 .applyConnectionString(new ConnectionString(CONNECTION_STRING))
                 .applyToSslSettings(builder -> builder

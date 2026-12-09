@@ -32,7 +32,7 @@ import java.security.NoSuchAlgorithmException;
 
 /**
  * Uses
- * <a href="https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-59EC25A8-4CE4-4D94-896B-8E6FB23C2838">SunJSSE provider</a>.
+ * <a href="https://downloads.bouncycastle.org/java/docs/bctls-jdk15to18-javadoc/org/bouncycastle/jsse/provider/BouncyCastleJsseProvider.html">BCJSSE provider</a>.
  */
 public final class AppBcJsse {
     static final String CONNECTION_STRING = System.getenv("JAVA_6384_CONNECTION_STRING");

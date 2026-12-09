@@ -28,14 +28,14 @@ import static com.mongodb.example.AppBcJsse.createSslContext;
 
 /**
  * Uses
- * <a href="https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-59EC25A8-4CE4-4D94-896B-8E6FB23C2838">SunJSSE provider</a>
- * via <a href="https://netty.io/">Netty</a>.
+ * <a href="https://downloads.bouncycastle.org/java/docs/bctls-jdk15to18-javadoc/org/bouncycastle/jsse/provider/BouncyCastleJsseProvider.html">BCJSSE provider</a>
+ * through <a href="https://netty.io/">Netty</a>.
  */
 public final class AppBcJsseNetty {
     private AppBcJsseNetty() {}
 
     public static void main(String... args) {
-        LOGGER.info("\n\n=============================== Use BCJSSE via Netty ===============================\n\n");
+        LOGGER.info("\n\n=============================== Use BCJSSE through Netty ===============================\n\n");
         try (MongoClient client = MongoClients.create(MongoClientSettings.builder()
                 .applyConnectionString(new ConnectionString(CONNECTION_STRING))
                 .applyToSslSettings(builder -> builder
