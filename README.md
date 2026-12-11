@@ -158,13 +158,15 @@ Tested using [`io.netty:netty-tcnative-boringssl-static:2.0.65.Final`](https://c
 - [Liberica JDK 8u514](https://bell-sw.com/pages/downloads/?version=java-8&vtabs=true)
 
 Note that [BoringSSL](https://boringssl.googlesource.com/boringssl) release cadence is unrelated to the OpenSSL release cadence,
-which means a BoringSSL release does have to correspond to an OpenSSL release.
-On top of that, [Netty Tomcat Native](https://netty.io/wiki/forked-tomcat-native.html) does document which version of BoringSSL it includes.
+which means a BoringSSL release does not have to correspond to an OpenSSL release.
+On top of that, [Netty Tomcat Native](https://netty.io/wiki/forked-tomcat-native.html) does not document which version of BoringSSL it includes.
 
 ### Applicability and configuration
 
 May be used to communicate with a [MongoDB cluster](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-cluster),
-**but not with a [KMS provider](https://www.mongodb.com/docs/manual/core/queryable-encryption/fundamentals/kms-providers/)**.
+but **not** with a [KMS provider](https://www.mongodb.com/docs/manual/core/queryable-encryption/fundamentals/kms-providers/).
+The other TLS implementations described above can be used to communicate with a KMS provider
+while using OpenSSL to communicate with a MongoDB cluster.
 
 The driver must be instructed to use OpenSSL:
 
